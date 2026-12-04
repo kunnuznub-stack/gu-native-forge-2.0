@@ -378,6 +378,10 @@ A test build (`MHGU_DEV=1`) reads two files in `Android/data/com.mhgu.recomp/fil
   `Android/data/com.mhgu.recomp/files/MHGURecomp/save` (or the Save folder chosen: `save_folder.txt`), so copy them first. `MHGU_CAMLOG=1` logs the hunt camera and the monsters,
   `MHGU_LOG_MOVES=1` the hunter's actions, `MHGU_LOG_NET=1` the network, `MHGU_PAD_DEBUG=1` what SDL reads from a controller,
   `MHGU_FORCE_NOLSE=1` the adapted game code on any CPU, `MHGU_BCN_LOG=1` the time big BC textures take.
+  `MHGU_SAVE_DIR=<folder>` (a test build) moves the saves too. On the RG406V (Android 13) adb can't write into a file the
+  app made under `Android/data` nor read one (a test log, a save), and `adb push` there fails on its chown: put `MHGU_HOME`
+  and `MHGU_SAVE_DIR` on shared storage (`/sdcard/<folder>`, which the app reaches with All files access) and copy files
+  in with `cat` from `/data/local/tmp`.
 - `control.txt`: appended commands, read while the game runs. `A 8`, `DOWN 8`, `type <text>`, `textkey enter`,
   `memsave <hex address> <hex size> <file>`, `peek`, `poke`, `gpuprof` for one frame's time per render pass, `hudtrace` for one
   frame's HUD layers (and each pass's targets and area, each draw's program, viewport, scissor and textures, copies and dispatches),
