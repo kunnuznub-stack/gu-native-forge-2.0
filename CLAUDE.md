@@ -94,7 +94,9 @@ What a log carries (1.0.1, "ask for more than we think we need": one log should 
   on rewards (`RewardsNoTimeLimit`, off: `runtime/hle/rewards.c`, uUIResult's countdown +0x154 held before each update in
   the states that end at 0, 2-6, 8-15 and 17); Gameplay, After a quest, End the wait (held) (`EndWait` ZL+ZR / L+R / Off,
   `EndWaitHold` 0.5-5 s, ZL+ZR for 1 s by default: `runtime/hle/questend.c`, the quest area's end 0x8a11c8 counts +0xbc
-  down, put to 0 once asked; online a vote over `ldn_send_aux`, magic 0xE7). Their Hold A to gather is the game's own
+  down, put to 0 once asked; online a vote over `ldn_send_aux`, magic 0xE7, seen with two MHGU.exe in a LAN hub quest:
+  the first to ask waits, both cut once the second asks; the two buttons are kept from the game while the wait is
+  counted, `questend_pad`). Their Hold A to gather is the game's own
   here (a gather's commands chain the next while A is held, from point to point): no option. Tests on the PC, quest 101:
   `plact 1 90` and B for the sharpening; the quest completed by its main objective's done flag (sQuest +0xec |= 0x20, as
   the game sets it: `poke`), then `ZL 90` and `ZR 90` in one batch; `MHGU_QUESTEND_LOG=1` logs sQuest's state and the
