@@ -88,6 +88,17 @@ What a log carries (1.0.1, "ask for more than we think we need": one log should 
   on the same point while it has gathers left, with the game's counting, skills, rolls, tool breaks and messages. It
   stops on a full pouch (the game's swap window), an item at its max (the point gets that gather back) or no tool left.
   Its header comment has the game's whole path; `[gather]` in the log, `MHGU_GATHER_LOG=1` for each give.
+- The MT ports' comforts (1.0.3, the owner's: the four ports alike; MH4U's, MH3U's and MHXX's ports have the same names and
+  texts): Gameplay > Comforts, B cancels sharpening (`[Comforts] SharpenCancel`, off: `runtime/hle/flexcancel.c`, the
+  whetstone's 0001:090 ended as the flex is, the sharpness given at its motion's frame 260, not before) and No time limit
+  on rewards (`RewardsNoTimeLimit`, off: `runtime/hle/rewards.c`, uUIResult's countdown +0x154 held before each update in
+  the states that end at 0, 2-6, 8-15 and 17); Gameplay, After a quest, End the wait (held) (`EndWait` ZL+ZR / L+R / Off,
+  `EndWaitHold` 0.5-5 s, ZL+ZR for 1 s by default: `runtime/hle/questend.c`, the quest area's end 0x8a11c8 counts +0xbc
+  down, put to 0 once asked; online a vote over `ldn_send_aux`, magic 0xE7). Their Hold A to gather is the game's own
+  here (a gather's commands chain the next while A is held, from point to point): no option. Tests on the PC, quest 101:
+  `plact 1 90` and B for the sharpening; the quest completed by its main objective's done flag (sQuest +0xec |= 0x20, as
+  the game sets it: `poke`), then `ZL 90` and `ZR 90` in one batch; `MHGU_QUESTEND_LOG=1` logs sQuest's state and the
+  end's mode, phase and wait.
 - The Smithy's weapon tree (1.0.2, the owner's, MH4U for Android has the same; `runtime/weapon_tree.h`): while the
   Smithy shows a weapon (Forge's list, Upgrade's grid and its upgrades), a touch button of its own (a trunk and three
   branches, left column, under the settings') or R3 opens the tree of that weapon over the game: the ones in the box
