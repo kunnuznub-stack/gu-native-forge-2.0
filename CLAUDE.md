@@ -1160,7 +1160,11 @@ Android killing the game shows in `adb logcat` as `lowmemorykiller: Kill 'com.mh
 - Internet hubs (`net/ldn.c`, the `server/` hub server): the Multiplayer page (Network before 0.1.9) puts the internet first: Hub
   server (a short list, `LDN_SERVERS`, Custom... and Off), Matchmaking key and Check hub server, which runs by itself as the page
   shows. Empty Server is `LDN_DEFAULT_SERVER`, `hunterhubid-gu-hub.duckdns.org`: a community server that speaks PROTO_VERSION 2 /
-  LOBBY_PROTO 1 (the project runs none; never upstream's, whose owner asks forks not to use it). Keep PROTO_VERSION and the
+  LOBBY_PROTO 1 (the project runs none; never upstream's, whose owner asks forks not to use it). It runs upstream's server
+  version, which answers errVersion to every link protocol above 100 (and HUBS4 to those of 4 and up), so it lists MHGU's
+  own hubs only: crossplay (Play with MHXX players, link 0x3800, `net/xpia.c`) goes to `XPLAY_DEFAULT_SERVER`,
+  `meoli.viewdns.net`, while Server is empty (a community server that runs `server/` as it is and lists every game's hubs;
+  the MHXX app's default too); a typed Server, or Off, is crossplay's too. Keep PROTO_VERSION and the
   public room (no key: all zero) as they are, or 0.1.6-0.1.8 players stop meeting newer ones. Nothing reaches a hub server
   before the one-time notice about playing online was closed (`settings_panel_online_ok`, the thank-you's card;
   `[Multiplayer] OnlineNoticeShown`): the game's search waits under the card (up to 60 s: it runs on a thread of its own, and
