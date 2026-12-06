@@ -88,7 +88,7 @@ What a log carries (1.0.1, "ask for more than we think we need": one log should 
   on the same point while it has gathers left, with the game's counting, skills, rolls, tool breaks and messages. It
   stops on a full pouch (the game's swap window), an item at its max (the point gets that gather back) or no tool left.
   Its header comment has the game's whole path; `[gather]` in the log, `MHGU_GATHER_LOG=1` for each give.
-- The MT ports' comforts (1.0.3, the owner's: the four ports alike; MH4U's, MH3U's and MHXX's ports have the same names and
+- The MT ports' comforts (1.0.2.6, the owner's: the four ports alike; MH4U's, MH3U's and MHXX's ports have the same names and
   texts): Gameplay > Comforts, B cancels sharpening (`[Comforts] SharpenCancel`, off: `runtime/hle/flexcancel.c`, the
   whetstone's 0001:090 ended as the flex is, the sharpness given at its motion's frame 260, not before) and No time limit
   on rewards (`RewardsNoTimeLimit`, off: `runtime/hle/rewards.c`, uUIResult's countdown +0x154 held before each update in
